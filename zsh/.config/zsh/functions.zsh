@@ -59,7 +59,7 @@ tmuxhere() {
 
     tmux new-window -t archbtw:2 -n 'terminal'
 
-    tmux send-keys -t archbtw:2 'ls' C-m
+    tmux new-window -t archbtw:3 -n 'server'
 
     tmux select-window -t archbtw:1
 
