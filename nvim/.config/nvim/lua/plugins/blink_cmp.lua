@@ -8,7 +8,9 @@ return {
 
     opts = {
         keymap = {
-            preset = "default",
+            preset = "super-tab",
+
+            ['<CR>'] = { 'select_and_accept', 'fallback' },
         },
 
         completion = {

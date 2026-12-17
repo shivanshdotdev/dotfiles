@@ -10,6 +10,9 @@ map("n", "<leader>nh", ":nohlsearch<CR>", { desc = "Clear search highlights" })
 map("n", "<leader>w", "<cmd>w<CR>", { desc = "Save file" })
 map("n", "<leader>q", "<cmd>q<CR>", { desc = "Quit" })
 
+-- open snacks.explorer
+map("n", "<leader>e", "<cmd>lua Snacks.explorer()<CR>", { desc = "Open file explorer" })
+
 -- Move text up and down
 map("v", "J", ":m '>+1<CR>gv=gv")
 map("v", "K", ":m '<-2<CR>gv=gv")

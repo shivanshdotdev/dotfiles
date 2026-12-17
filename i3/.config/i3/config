@@ -26,12 +26,14 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
-bindsym Mod1+Left exec brightnessctl set 5%-
-bindsym Mod1+Right exec brightnessctl set +5%
 
-# volume with alt + arrow for 2 % volume change
-bindsym Mod1+Up exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +2% && $refresh_i3status
-bindsym Mod1+Down exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -2% && $refresh_i3status
+# Brightness: Numpad 1 and 3
+bindsym Mod1+KP_End exec brightnessctl set 5%-
+bindsym Mod1+KP_Next exec brightnessctl set +5%
+
+# Volume: Numpad 5 and 2
+bindsym Mod1+KP_Begin exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +2% && $refresh_i3status
+bindsym Mod1+KP_Down exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -2% && $refresh_i3status
 # Alt with page up and page down for 5% volume change
 bindsym Mod1+Prior exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status
 bindsym Mod1+Next exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status

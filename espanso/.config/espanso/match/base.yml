@@ -34,7 +34,7 @@ matches:
     replace: "🙏 "
   - trigger: ":cold"
     replace: "😅 "
-
+    
   # Print the current date
   - trigger: ":date"
     replace: "{{mydate}}"
