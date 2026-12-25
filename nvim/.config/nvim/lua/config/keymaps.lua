@@ -41,5 +41,3 @@ end, { desc = "Open diagnostics panel" })
 map("n", "<leader>dc", "<cmd>lclose<CR>", {
   desc = "Close diagnostics panel"
 })
-
-

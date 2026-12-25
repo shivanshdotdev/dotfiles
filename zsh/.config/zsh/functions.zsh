@@ -47,10 +47,49 @@ jnew() {
     cat > "$file" <<EOF
 public class $class {
     public static void main(String[] args){
-        
+
     }
 }
 EOF
+}
+
+cpn() {
+    local open_nvim=false
+    local file=""
+
+    while getopts ":n" opt; do
+        case "$opt" in
+            n) open_nvim=true ;;
+            *) echo "Usage: cpn [-n] <filename>"; return 1 ;;
+        esac
+    done
+
+    shift $((OPTIND - 1))
+    file="$1"
+
+    if [[ -z "$file" ]]; then
+        echo "Usage: cpn [-n] <filename>"
+        return 1
+    fi
+
+    cat > "$file" <<EOF
+#include <iostream>
+using namespace std;
+
+int main(){
+    int t;
+    cin >> t;
+
+    while (t > 0){
+        t--;
+
+    }
+}
+EOF
+
+    if [[ "$open_nvim" == true ]]; then
+        nvim "$file"
+    fi
 }
 
 tmuxhere() {
@@ -89,8 +128,6 @@ cfs() {
 
     tmux attach-session -t cf
 }
-
-
 
 
 dotfiles() {
@@ -135,10 +172,10 @@ cpc() {
     if [[ -z "$file" ]]; then
         file=$(
             fd -e cpp -t f -x stat --printf '%Y\t%n\n' |
-            sort -nr |
-            cut -f2- |
-            fzf --height 100% --reverse
-        ) || return
+                sort -nr |
+                cut -f2- |
+                fzf --height 100% --reverse
+            ) || return
     fi
 
     local output="${file%.cpp}.out"
@@ -153,10 +190,10 @@ jc() {
     if [[ -z "$file" ]]; then
         file=$(
             fd -e java -t f -x stat --printf '%Y\t%n\n' |
-            sort -nr |
-            cut -f2- |
-            fzf --height 100% --reverse
-        ) || return
+                sort -nr |
+                cut -f2- |
+                fzf --height 100% --reverse
+            ) || return
     fi
 
     local output="${file##*/}"

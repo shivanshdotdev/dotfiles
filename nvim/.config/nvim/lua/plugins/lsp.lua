@@ -24,6 +24,9 @@ return {
               "--background-index",
               "--query-driver=/usr/bin/gcc,/usr/bin/g++",
           },
+          init_options = {
+              fallbackFlags = { "-std=c++20" },
+          },
       })
       vim.lsp.config("sqls", {
           filetypes = { "sql", "mysql" }

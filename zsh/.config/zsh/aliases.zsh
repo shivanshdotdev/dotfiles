@@ -3,6 +3,7 @@ alias q="exit"
 alias gtw="cd /mnt/windows/Users/shiva/Desktop"
 alias ctc="xclip -selection clipboard"
 alias ccp="pwd | ctc"
+alias gs="git status"
 
 alias ff="nvim -c 'Telescope find_files'"
 alias increase_volume='ffmpeg -i video.mp4 -af "volume=4.0" -c:v copy output.mp4'
@@ -15,6 +16,7 @@ alias dual_display="xrandr --output HDMI-1 --auto --primary --output eDP-1 --aut
 alias ls='eza --icons --group-directories-first'
 alias ll='eza -lh --icons --git --group-directories-first'
 alias la="eza -alh --icons --group-directories-first"
+alias tree="eza -T --icons"
 
 alias sleep="i3lock && systemctl suspend"
 
