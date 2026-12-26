@@ -1,0 +1,29 @@
+{
+    "cout": {
+        "prefix": "ctn",
+        "body": [
+            "cout << ${1} << \"\\\\n\";"
+        ],
+        "description": "cout statement"
+    },
+
+    "Competitive Programming": {
+        "prefix": "cp",
+        "body": [
+            "#include <iostream>",
+            "using namespace std;",
+            "",
+            "int main(){",
+            "    int t;",
+            "    cin >> t;",
+            "",
+            "    while (t > 0){",
+            "        t--;",
+            "        ${1}",
+            "    }",
+            "}"
+        ],
+        "description": "C++ competitive programming template with test cases"
+    }
+
+}
