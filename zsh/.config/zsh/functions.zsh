@@ -40,58 +40,6 @@ bookmarksToHtml(){
     git push -u origin main
 }
 
-jnew() {
-    local file="$1"
-    local class="${file%.java}"
-
-    cat > "$file" <<EOF
-public class $class {
-    public static void main(String[] args){
-
-    }
-}
-EOF
-}
-
-cpn() {
-    local open_nvim=false
-    local file=""
-
-    while getopts ":n" opt; do
-        case "$opt" in
-            n) open_nvim=true ;;
-            *) echo "Usage: cpn [-n] <filename>"; return 1 ;;
-        esac
-    done
-
-    shift $((OPTIND - 1))
-    file="$1"
-
-    if [[ -z "$file" ]]; then
-        echo "Usage: cpn [-n] <filename>"
-        return 1
-    fi
-
-    cat > "$file" <<EOF
-#include <iostream>
-using namespace std;
-
-int main(){
-    int t;
-    cin >> t;
-
-    while (t > 0){
-        t--;
-
-    }
-}
-EOF
-
-    if [[ "$open_nvim" == true ]]; then
-        nvim "$file"
-    fi
-}
-
 tmuxhere() {
 
     tmux new-session -d -s archbtw -n 'nvim'
@@ -203,3 +151,9 @@ jc() {
 
     javac -d bin "$file" && java -cp bin "$output"
 }
+
+
+
+
+
+

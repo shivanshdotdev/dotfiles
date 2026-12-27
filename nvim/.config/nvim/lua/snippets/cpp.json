@@ -1,5 +1,5 @@
 {
-    "cout": {
+    "Print Statement": {
         "prefix": "ctn",
         "body": [
             "cout << ${1} << \"\\\\n\";"

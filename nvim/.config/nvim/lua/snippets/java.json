@@ -1,0 +1,21 @@
+{
+    "Java Class": {
+        "prefix": "class",
+        "body": [
+            "public class ${TM_FILENAME_BASE} {",
+            "    $0",
+            "}"
+        ],
+        "description": "Create a Java class using the current filename"
+    },
+
+    "Java Main Method": {
+        "prefix": "main",
+        "body": [
+            "public static void main(String[] args) {",
+            "    $0",
+            "}"
+        ],
+        "description": "Create the Java main method"
+    }
+}
